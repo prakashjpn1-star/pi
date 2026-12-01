@@ -1,0 +1,16 @@
+# Requirement traceability
+
+| Requirement | Behaviour | Design | Checks |
+| --- | --- | --- | --- |
+| PF01 | Validate block IDs, style inheritance, figure dimensions, references and table spans before layout. The baseline permits no merged cells; reject them explicitly. | [Document styles exact units and glyph metrics](design/styles-metrics.md) | PF-A02 |
+| PF02 | Measure every glyph from bundled metrics. The layout JSON and SVG must use the same advances; host font availability cannot change pagination. | [Document styles exact units and glyph metrics](design/styles-metrics.md) | PF-A04, PF-A05 |
+| PF03 | Break paragraphs using the specified cost function. Support minimum widow and orphan line counts, keep-with-next and keep-together. If a required indivisible group exceeds an empty page, return BLOCK_TOO_LARGE. | [Optimal line breaks and source-range accounting](design/line-breaking.md) | PF-A01, PF-A02 |
+| PF04 | Place blocks within page content bounds with explicit before/after spacing. Document whether adjacent spacing collapses; baseline spacing adds both values. | [Block spacing table fragments and repeated headers](design/tables-blocks.md) | PF-A04 |
+| PF05 | Allocate table rows and repeated headers deterministically. A header plus the minimum legal row fragment must fit on an empty page or fail with TABLE_FRAGMENT_TOO_LARGE. | [Block spacing table fragments and repeated headers](design/tables-blocks.md) | PF-A02, PF-A04 |
+| PF06 | Tentatively place main text and callouts, reserve the corresponding footnote area, then backtrack overflowing lines and their callouts. Footnotes follow callout order. A removed callout releases its note allocation before retrying. | [Footnote reservation keeps and monotonic page progress](design/footnote-pagination.md) | PF-A03 |
+| PF07 | Require monotonic progress when forming each page: consume at least one legal content fragment or return a specific oversize error. Prevent loops caused by keeps or footnote backtracking. | [Footnote reservation keeps and monotonic page progress](design/footnote-pagination.md) | PF-A03 |
+| PF08 | Resolve page references after pagination using the reserved fixed-width boxes. Resolution cannot change line widths or trigger another pagination pass. | [Fixed-width references incremental reuse and publication](design/references-incremental.md) | PF-A04, PF-A06 |
+| PF09 | Support incremental relayout by reusing pages before the earliest affected block. Reused pages must match a complete fresh layout byte for byte. A conservative full relayout is the correctness baseline. | [Fixed-width references incremental reuse and publication](design/references-incremental.md) | PF-A06 |
+| PF10 | Publish page sets atomically. If layout is cancelled or validation fails, the previously selected complete document remains available. | [Fixed-width references incremental reuse and publication](design/references-incremental.md) | PF-A07 |
+
+All acceptance items are retained in the [execution report](acceptance-report.md). Shared offline/version/artifact/limit/evidence clauses are mandatory in addition to these project IDs; their source is [archived](../../docs/source/requirements-extract.md). Coverage is a plan, not a pass.

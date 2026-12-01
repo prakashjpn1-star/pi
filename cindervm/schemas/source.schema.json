@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/cindervm/schemas/source.schema.json",
+  "title": "Frozen CinderVM source input",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "programme_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000000
+    }
+  },
+  "required": [
+    "schema_version",
+    "programme_id",
+    "revision",
+    "source"
+  ],
+  "additionalProperties": false
+}

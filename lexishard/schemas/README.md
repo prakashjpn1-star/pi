@@ -1,0 +1,15 @@
+# Schema catalog
+
+Draft-2020-12 JSON Schemas define proposed version 1 shapes. Runtime semantic checks remain mandatory; JSON shape alone cannot prove a DAG, NULL semantics, live score, solver proof, exact geometry, page coverage, packet causality or valid SSA.
+
+| Schema | Purpose |
+| --- | --- |
+| [artifact-manifest.schema.json](artifact-manifest.schema.json) | Complete immutable artifact manifest |
+| [run-report.schema.json](run-report.schema.json) | Run provenance and honest execution outcome |
+| [document-batch.schema.json](document-batch.schema.json) | Atomic corpus update batch |
+| [search.schema.json](search.schema.json) | Generation-pinned Boolean phrase query |
+| [expected-hits.schema.json](expected-hits.schema.json) | Small retrieval oracle |
+
+Validate duplicate keys, exact integer/rational ranges, decoded/canonical bytes, referenced IDs and configured limits in the importer. Proposed array/string maxima are initial design defaults, not measured capacity. Unknown versions fail before selection. The [formats](../formats/README.md) define semantic and artifact rules.
+
+Reports separate framework run status from domain status, for example COMPLETE plus UNSAT only after a valid completed proof, or LIMIT with a feasible incumbent. No template implies a runtime pass. Authority/control keys belong in protected headers/session context where relevant, never arbitrary file paths or URLs.

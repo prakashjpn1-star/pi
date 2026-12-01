@@ -1,0 +1,11 @@
+{
+  "model_id": "mysuru-workshop-optimum",
+  "expected_status": "OPTIMAL",
+  "witness": {
+    "x": 1,
+    "y": 2,
+    "z": 3
+  },
+  "expected_objective": "6",
+  "reason": "x and y must use distinct values 1 and 2. All-different forces z=3. Both feasible permutations sum to 6, so the witness attains the minimum. This is a hand calculation, not an engine execution."
+}

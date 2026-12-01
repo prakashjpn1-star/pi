@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/lexishard/schemas/expected-hits.schema.json",
+  "title": "Small retrieval oracle",
+  "type": "object",
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "doc_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "positions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "minItems": 0,
+        "maxItems": 100
+      }
+    }
+  },
+  "required": [
+    "fixture_id",
+    "doc_ids",
+    "positions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+{
+  "dataset_id": "pune-workshop-stock",
+  "dataset_revision": 1,
+  "sql": "SELECT a.id, b.value FROM a LEFT JOIN b ON a.id = b.id ORDER BY a.id, b.value",
+  "optimise": true,
+  "workspace_bytes": 1048576
+}

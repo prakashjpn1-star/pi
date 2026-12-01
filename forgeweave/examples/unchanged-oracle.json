@@ -1,0 +1,8 @@
+{
+  "fixture_id": "pune-workshop-unchanged",
+  "expected_outputs": {
+    "joined.txt": "AB",
+    "result.txt": "AB"
+  },
+  "expected_executed_actions": []
+}

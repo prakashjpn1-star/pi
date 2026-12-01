@@ -1,0 +1,6 @@
+{
+  "fixture_id": "unused-trap",
+  "stdout": "",
+  "status": "TRAPPED",
+  "trap_code": "DIVISION_BY_ZERO"
+}

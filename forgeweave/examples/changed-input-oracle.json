@@ -1,0 +1,11 @@
+{
+  "fixture_id": "pune-workshop-changed-b",
+  "expected_outputs": {
+    "joined.txt": "AC",
+    "result.txt": "AC"
+  },
+  "expected_executed_actions": [
+    "join",
+    "publish"
+  ]
+}

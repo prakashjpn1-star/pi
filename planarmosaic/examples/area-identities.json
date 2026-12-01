@@ -1,0 +1,19 @@
+{
+  "fixture_id": "fictional-pune-plots",
+  "intersection": {
+    "numerator": "1",
+    "denominator": "1"
+  },
+  "union": {
+    "numerator": "7",
+    "denominator": "1"
+  },
+  "difference": {
+    "numerator": "3",
+    "denominator": "1"
+  },
+  "xor": {
+    "numerator": "6",
+    "denominator": "1"
+  }
+}

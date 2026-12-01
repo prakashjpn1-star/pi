@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/cindervm/schemas/compile.schema.json",
+  "title": "Compile with exact source identity",
+  "type": "object",
+  "properties": {
+    "programme_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "optimise": {
+      "type": "boolean"
+    },
+    "verify_ssa": {
+      "const": true
+    },
+    "verify_bytecode": {
+      "const": true
+    }
+  },
+  "required": [
+    "programme_id",
+    "source_revision",
+    "optimise",
+    "verify_ssa",
+    "verify_bytecode"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/prismquery/schemas/query.schema.json",
+  "title": "Pinned query execution request",
+  "type": "object",
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "dataset_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sql": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "optimise": {
+      "type": "boolean"
+    },
+    "workspace_bytes": {
+      "type": "integer",
+      "minimum": 1048576,
+      "maximum": 33554432
+    }
+  },
+  "required": [
+    "dataset_id",
+    "dataset_revision",
+    "sql",
+    "optimise",
+    "workspace_bytes"
+  ],
+  "additionalProperties": false
+}

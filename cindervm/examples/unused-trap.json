@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "programme_id": "unused-trap",
+  "revision": 1,
+  "source": "fn main() -> int { let x: int = 1 / 0; return 7; }"
+}

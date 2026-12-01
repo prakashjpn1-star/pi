@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/pagefoundry/schemas/pagination-oracle.schema.json",
+  "title": "Small pagination placement oracle",
+  "type": "object",
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "expected_pages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "block_pages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9999
+      }
+    },
+    "footnote_pages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9999
+      }
+    },
+    "page_references": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9999
+      }
+    }
+  },
+  "required": [
+    "fixture_id",
+    "expected_pages",
+    "block_pages",
+    "footnote_pages",
+    "page_references"
+  ],
+  "additionalProperties": false
+}

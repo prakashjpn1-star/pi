@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/cindervm/schemas/semantic-oracle.schema.json",
+  "title": "Hand-derived observable result",
+  "type": "object",
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "stdout": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "RETURNED",
+        "TRAPPED",
+        "EXECUTION_LIMIT",
+        "COMPILE_ERROR"
+      ]
+    },
+    "return_value": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)$"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "trap_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "fixture_id",
+    "stdout",
+    "status"
+  ],
+  "additionalProperties": false
+}

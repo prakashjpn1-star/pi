@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workspace_id": "pune-workshop",
+  "targets": [
+    "publish"
+  ],
+  "actions": [
+    {
+      "id": "join",
+      "kind": "CONCAT",
+      "inputs": [
+        {
+          "source": "a.txt"
+        },
+        {
+          "source": "b.txt"
+        }
+      ],
+      "outputs": [
+        "joined.txt"
+      ],
+      "parameters": {
+        "separator": ""
+      },
+      "allowed_environment": [],
+      "depends_on": []
+    },
+    {
+      "id": "publish",
+      "kind": "COPY",
+      "inputs": [
+        {
+          "action": "join",
+          "output": "joined.txt"
+        }
+      ],
+      "outputs": [
+        "result.txt"
+      ],
+      "parameters": {},
+      "allowed_environment": [],
+      "depends_on": [
+        "join"
+      ]
+    }
+  ]
+}

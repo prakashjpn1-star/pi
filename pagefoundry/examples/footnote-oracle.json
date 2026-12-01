@@ -1,0 +1,15 @@
+{
+  "fixture_id": "pune-workshop-report",
+  "expected_pages": 2,
+  "block_pages": {
+    "p1": 1,
+    "p2": 1,
+    "p3": 2
+  },
+  "footnote_pages": {
+    "n1": 2
+  },
+  "page_references": {
+    "p3": 2
+  }
+}

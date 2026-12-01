@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "index_id": "kochi-library-notes",
+  "analyzer_version": 1,
+  "documents": [
+    {
+      "doc_id": "d1",
+      "revision": 2,
+      "kind": "DELETE"
+    }
+  ]
+}

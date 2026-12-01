@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "document_id": "pune-workshop-report",
+  "page": {
+    "width_units": 24000,
+    "height_units": 10000,
+    "margin_left": 2000,
+    "margin_right": 2000,
+    "margin_top": 2000,
+    "margin_bottom": 2000
+  },
+  "glyph_metrics_id": "original-ascii-fixed-v1",
+  "styles": [
+    {
+      "id": "body",
+      "font_size_units": 2000,
+      "line_height_units": 2000,
+      "space_before": 0,
+      "space_after": 0,
+      "alignment": "LEFT",
+      "widow_lines": 1,
+      "orphan_lines": 1,
+      "keep_together": false,
+      "keep_with_next": false
+    },
+    {
+      "id": "note",
+      "font_size_units": 2000,
+      "line_height_units": 800,
+      "space_before": 0,
+      "space_after": 0,
+      "alignment": "LEFT",
+      "widow_lines": 1,
+      "orphan_lines": 1,
+      "keep_together": false,
+      "keep_with_next": false
+    }
+  ],
+  "blocks": [
+    {
+      "id": "p1",
+      "kind": "PARAGRAPH",
+      "style_id": "body",
+      "runs": [
+        {
+          "kind": "TEXT",
+          "text": "First "
+        },
+        {
+          "kind": "PAGE_REF",
+          "target_block_id": "p3"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "PARAGRAPH",
+      "style_id": "body",
+      "runs": [
+        {
+          "kind": "TEXT",
+          "text": "Second"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "kind": "PARAGRAPH",
+      "style_id": "body",
+      "runs": [
+        {
+          "kind": "TEXT",
+          "text": "Third"
+        },
+        {
+          "kind": "FOOTNOTE",
+          "note_id": "n1"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "n1",
+      "style_id": "note",
+      "text": "Note",
+      "separator_height_units": 200
+    }
+  ]
+}

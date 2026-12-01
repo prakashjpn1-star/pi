@@ -1,0 +1,9 @@
+{
+  "fixture_id": "two-back-to-back-data-packets",
+  "wire_bytes": 1040,
+  "serialization_ns": "8320000",
+  "arrival_ns": [
+    "9320000",
+    "17640000"
+  ]
+}

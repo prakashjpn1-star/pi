@@ -1,0 +1,14 @@
+{
+  "fixture_id": "left-join-where-value-gt-7",
+  "ordered": true,
+  "column_names": [
+    "id",
+    "value"
+  ],
+  "rows": [
+    [
+      "1",
+      "8"
+    ]
+  ]
+}

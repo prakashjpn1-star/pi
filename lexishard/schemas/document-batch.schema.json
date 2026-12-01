@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/lexishard/schemas/document-batch.schema.json",
+  "title": "Atomic corpus update batch",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "index_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "analyzer_version": {
+      "const": 1
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "doc_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "kind": {
+                "const": "UPSERT"
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 1048576
+              }
+            },
+            "required": [
+              "doc_id",
+              "revision",
+              "kind",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "doc_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "kind": {
+                "const": "DELETE"
+              }
+            },
+            "required": [
+              "doc_id",
+              "revision",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "schema_version",
+    "index_id",
+    "analyzer_version",
+    "documents"
+  ],
+  "additionalProperties": false
+}

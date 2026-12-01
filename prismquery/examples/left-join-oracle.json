@@ -1,0 +1,22 @@
+{
+  "fixture_id": "left-join",
+  "ordered": true,
+  "column_names": [
+    "id",
+    "value"
+  ],
+  "rows": [
+    [
+      "1",
+      "7"
+    ],
+    [
+      "1",
+      "8"
+    ],
+    [
+      "2",
+      null
+    ]
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "format_version": 1,
+  "fixture_id": "fictional-pune-plots",
+  "operation": "INTERSECTION",
+  "area": {
+    "numerator": "1",
+    "denominator": "1"
+  },
+  "polygons": [
+    {
+      "outer": [
+        {
+          "x": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "y": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        {
+          "x": {
+            "numerator": "2",
+            "denominator": "1"
+          },
+          "y": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        {
+          "x": {
+            "numerator": "2",
+            "denominator": "1"
+          },
+          "y": {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        },
+        {
+          "x": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "y": {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        }
+      ],
+      "holes": []
+    }
+  ],
+  "triangles": [
+    [
+      {
+        "x": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "y": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      {
+        "x": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "y": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      {
+        "x": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "y": {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      }
+    ],
+    [
+      {
+        "x": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "y": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      {
+        "x": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "y": {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      },
+      {
+        "x": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "y": {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      }
+    ]
+  ]
+}

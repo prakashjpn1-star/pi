@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "cartesian",
+  "fixture_id": "point-touch",
+  "operation": "INTERSECTION",
+  "A": [
+    {
+      "outer": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "holes": []
+    }
+  ],
+  "B": [
+    {
+      "outer": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "holes": []
+    }
+  ]
+}

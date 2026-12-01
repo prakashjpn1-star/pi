@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "model_id": "mysuru-workshop-hall",
+  "variables": [
+    {
+      "id": "x",
+      "domain": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "y",
+      "domain": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "z",
+      "domain": [
+        1,
+        2
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "distinct-workstations",
+      "kind": "ALL_DIFFERENT",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  ]
+}

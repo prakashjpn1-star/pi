@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/packetchronicle/schemas/checkpoint-manifest.schema.json",
+  "title": "Complete between-event checkpoint identity",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "scenario_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "engine_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "time_ns": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "next_event_sequence": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "payload_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "payload_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "format_version",
+    "checkpoint_id",
+    "scenario_digest",
+    "engine_version",
+    "time_ns",
+    "next_event_sequence",
+    "payload_digest",
+    "payload_bytes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scenario_id": "fictional-pune-mysuru-link",
+  "seed": 20261201,
+  "nodes": [
+    "pune-lab",
+    "mysuru-lab"
+  ],
+  "links": [
+    {
+      "id": "forward",
+      "from": "pune-lab",
+      "to": "mysuru-lab",
+      "bandwidth_bits_per_second": "1000000",
+      "propagation_delay_ns": "1000000",
+      "buffer_capacity_bytes": 2080,
+      "queue_policy": "FIFO",
+      "quantum_bytes": 1040
+    },
+    {
+      "id": "reverse",
+      "from": "mysuru-lab",
+      "to": "pune-lab",
+      "bandwidth_bits_per_second": "1000000",
+      "propagation_delay_ns": "1000000",
+      "buffer_capacity_bytes": 2080,
+      "queue_policy": "FIFO",
+      "quantum_bytes": 1040
+    }
+  ],
+  "flows": [
+    {
+      "id": "notes-transfer",
+      "route": [
+        "forward"
+      ],
+      "reverse_route": [
+        "reverse"
+      ],
+      "payload_bytes": 2000,
+      "segment_payload_bytes": 1000,
+      "receive_buffer_bytes": 4096,
+      "initial_cwnd_segments": 4,
+      "max_cwnd_segments": 64,
+      "rto_ns": "50000000"
+    }
+  ],
+  "failures": [],
+  "horizon_ns": "100000000",
+  "event_limit": 10000
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "model_id": "mysuru-workshop-optimum",
+  "variables": [
+    {
+      "id": "x",
+      "domain": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "y",
+      "domain": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "z",
+      "domain": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "distinct-workstations",
+      "kind": "ALL_DIFFERENT",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  ],
+  "objective": {
+    "sense": "MIN",
+    "terms": [
+      {
+        "variable": "x",
+        "coefficient": "1"
+      },
+      {
+        "variable": "y",
+        "coefficient": "1"
+      },
+      {
+        "variable": "z",
+        "coefficient": "1"
+      }
+    ],
+    "constant": "0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "initial_registers": {
+    "r0": "10",
+    "r1": "20"
+  },
+  "copies": [
+    {
+      "destination": "r0",
+      "source": "r1"
+    },
+    {
+      "destination": "r1",
+      "source": "r0"
+    }
+  ],
+  "expected_registers": {
+    "r0": "20",
+    "r1": "10"
+  }
+}

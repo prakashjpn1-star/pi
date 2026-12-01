@@ -1,0 +1,31 @@
+(* Proposed CinderVM v1 grammar. ASCII identifiers; no strings or modules. *)
+programme = function, { function } ;
+function = "fn", identifier, "(", [ parameter, { ",", parameter } ], ")", "->", type, block ;
+parameter = identifier, ":", type ;
+type = "int" | "bool" ;
+block = "{", { statement }, "}" ;
+statement = "let", identifier, ":", type, [ "=", expression ], ";"
+          | identifier, "=", expression, ";"
+          | "if", "(", expression, ")", block, [ "else", block ]
+          | "while", "(", expression, ")", block
+          | "return", expression, ";" | block | expression, ";" ;
+expression = or_expr ;
+or_expr = and_expr, { "or", and_expr } ;
+and_expr = equality, { "and", equality } ;
+equality = comparison, { ( "==" | "!=" ), comparison } ;
+comparison = sum, [ ( "<" | "<=" | ">" | ">=" ), sum ] ;
+sum = product, { ( "+" | "-" ), product } ;
+product = unary, { ( "*" | "/" ), unary } ;
+unary = ( "-" | "!" ), unary | primary ;
+primary = integer_literal | "true" | "false" | "(", expression, ")"
+        | identifier, [ "(", [ expression, { ",", expression } ], ")" ] ;
+identifier = ( letter | "_" ), { letter | digit | "_" } ;
+integer_literal = digit, { digit } ;
+letter = "a".."z" | "A".."Z" ;
+digit = "0".."9" ;
+(* Skip whitespace and // comments; keywords are reserved. Longest token wins.
+   Decimal literals are Int64-range checked; syntactic -9223372036854775808
+   is accepted as the minimum literal, standalone positive magnitude is rejected.
+   print is a builtin effectful call taking one int/bool and returning int zero;
+   its ignored return does not remove the output effect. main has zero parameters.
+   A call must agree with the declared function signature. *)

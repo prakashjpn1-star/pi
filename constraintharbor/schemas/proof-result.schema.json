@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/constraintharbor/schemas/proof-result.schema.json",
+  "title": "Proof-aware semantic result",
+  "type": "object",
+  "properties": {
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "status": {
+      "enum": [
+        "SAT",
+        "UNSAT",
+        "OPTIMAL",
+        "LIMIT",
+        "CANCELLED"
+      ]
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 2147483647
+      }
+    },
+    "objective_value": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)$"
+    },
+    "visited_nodes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "proof_complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "model_id",
+    "status",
+    "visited_nodes",
+    "proof_complete"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "UNSAT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "proof_complete": {
+            "const": true
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "assignment"
+              ]
+            },
+            {
+              "required": [
+                "objective_value"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "OPTIMAL"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "assignment",
+          "objective_value"
+        ],
+        "properties": {
+          "proof_complete": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "SAT"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "assignment"
+        ],
+        "properties": {
+          "proof_complete": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "LIMIT",
+              "CANCELLED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "proof_complete": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "objective_value"
+        ]
+      },
+      "then": {
+        "required": [
+          "assignment"
+        ]
+      }
+    }
+  ],
+  "description": "proof_complete means a completed UNSAT/optimality proof, not merely a verified feasible witness. Runtime verification of constraints and proof evidence is mandatory beyond schema validation."
+}

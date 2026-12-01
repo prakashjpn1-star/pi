@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/constraintharbor/schemas/solve.schema.json",
+  "title": "Deterministic bounded solve",
+  "type": "object",
+  "properties": {
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "node_budget": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "trace_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 52428800
+    }
+  },
+  "required": [
+    "model_id",
+    "node_budget",
+    "trace_bytes"
+  ],
+  "additionalProperties": false
+}

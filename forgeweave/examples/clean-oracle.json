@@ -1,0 +1,11 @@
+{
+  "fixture_id": "pune-workshop-clean",
+  "expected_outputs": {
+    "joined.txt": "AB",
+    "result.txt": "AB"
+  },
+  "expected_executed_actions": [
+    "join",
+    "publish"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/cindervm/schemas/parallel-copy.schema.json",
+  "title": "SSA-destruction parallel-copy fixture",
+  "type": "object",
+  "properties": {
+    "initial_registers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)$"
+      }
+    },
+    "copies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "destination",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "expected_registers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)$"
+      }
+    }
+  },
+  "required": [
+    "initial_registers",
+    "copies",
+    "expected_registers"
+  ],
+  "additionalProperties": false
+}

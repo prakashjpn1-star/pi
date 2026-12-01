@@ -1,0 +1,12 @@
+{
+  "fixture_id": "repeated-red",
+  "doc_ids": [
+    "d1"
+  ],
+  "positions": {
+    "d1": [
+      0,
+      1
+    ]
+  }
+}

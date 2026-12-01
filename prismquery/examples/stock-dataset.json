@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset_id": "pune-workshop-stock",
+  "revision": 1,
+  "tables": [
+    {
+      "name": "a",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    {
+      "name": "b",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "INTEGER",
+          "nullable": true
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "7"
+        ],
+        [
+          "1",
+          "8"
+        ]
+      ]
+    }
+  ]
+}

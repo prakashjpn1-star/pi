@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "index_id": "kochi-library-notes",
+  "analyzer_version": 1,
+  "documents": [
+    {
+      "doc_id": "d1",
+      "revision": 1,
+      "kind": "UPSERT",
+      "body": "red red blue"
+    },
+    {
+      "doc_id": "d2",
+      "revision": 1,
+      "kind": "UPSERT",
+      "body": "red blue"
+    }
+  ]
+}

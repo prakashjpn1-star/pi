@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/pi/constraintharbor/schemas/expected-solve.schema.json",
+  "title": "Hand-derived optimisation expectation, not an executed proof report",
+  "type": "object",
+  "properties": {
+    "model_id": {
+      "type": "string"
+    },
+    "expected_status": {
+      "const": "OPTIMAL"
+    },
+    "witness": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 2147483647
+      }
+    },
+    "expected_objective": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)$"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_id",
+    "expected_status",
+    "witness",
+    "expected_objective",
+    "reason"
+  ],
+  "additionalProperties": false
+}
